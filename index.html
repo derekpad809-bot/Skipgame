@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>Kuromi City Run</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #10121a; font-family: sans-serif; overflow: hidden; color: #fff; }
+    #gameCanvas { width: 100vw; height: 100vh; display: block; }
+    #hud { position: absolute; top: 12px; left: 12px; right: 12px; display: flex; justify-content: space-between; font-weight: bold; pointer-events: none; z-index: 5; }
+    .heart { color: #ff5b6b; font-size: 20px; }
+    .heart.lost { opacity: 0.3; }
+    #controls { position: absolute; bottom: 20px; left: 0; right: 0; display: flex; justify-content: space-between; padding: 0 20px; z-index: 5; }
+    button { padding: 12px 20px; background: #ff7cc8; border: none; border-radius: 8px; color: #fff; font-weight: bold; font-size: 16px; }
+    #startOverlay { position: absolute; inset: 0; background: rgba(0,0,0,0.85); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 15px; z-index: 10; }
+    #startOverlay.hidden { display: none; }
+    #toast { position: absolute; top: 20%; left: 50%; transform: translateX(-50%); background: rgba(0,0,0,0.7); padding: 8px 16px; border-radius: 20px; opacity: 0; transition: opacity 0.2s; pointer-events: none; z-index: 6; }
+    #toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <div id="hud">
+    <div>Lives: <span id="hearts"></span></div>
+    <div>Coins: <span id="coins">0</span></div>
+    <div>Score: <span id="score">0</span> (Best: <span id="bestScore">0</span>)</div>
+  </div>
+
+  <div id="toast"></div>
+
+  <div id="startOverlay">
+    <h1>Kuromi City Run</h1>
+    <p>Dodge bins and collect coins!</p>
+    <button id="startButton">Start Game</button>
+  </div>
+
+  <div id="controls">
+    <button id="leftButton">←</button>
+    <button id="pauseButton">Pause</button>
+    <button id="restartButton">Restart</button>
+    <button id="rightButton">→</button>
+  </div>
+
+  <canvas id="gameCanvas"></canvas>
+
+  <script src="script.js"></script>
+</body>
+</html>
